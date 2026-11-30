@@ -2,6 +2,9 @@
 
 Ganana の BFF（Backend For Frontend）のアーキテクチャドキュメント。
 
+> **現在このリポジトリの BFF は保留中です。** 認証・セッション管理は ganana-web（Next.js）のサーバー側が担っています（[ADR 0003](./adr/0003-bff-in-nextjs.md)）。
+> 本リポジトリでは引き続き Supabase の設定（`supabase/`）を管理します。以下は保留前の設計です。
+
 ## 役割
 
 Ganana の BFF。コア（勘定系など重いドメイン）は持たず、エッジレイヤーとして薄く保つ。
@@ -55,14 +58,10 @@ Supabase Auth を用いた BFF 認証パターン。BFF が認可コードを交
 
 ## デプロイ
 
-Cloud Run（`asia-northeast1`）にコンテナとしてデプロイする。`main` へのマージで GitHub Actions がテスト・ビルド・デプロイを行い、GCP へは Workload Identity 連携で認証する。セッション鍵は Secret Manager から注入する。
-
-現時点では Cloud Run の既定 URL（`*.run.app`）で BFF 単体を公開している。web との結合には独自ドメインへの割り当てが必要となる（[ADR 0002](./adr/0002-session-strategy.md) の同一ドメイン前提）。
-
-選定理由は [ADR 0003](./adr/0003-deploy-target.md) を参照。手順は [README](../README.md#cloud-run-のデプロイ) を参照。
+保留中のためデプロイしない。Cloud Run を検討したが見送った経緯は [ADR 0003](./adr/0003-bff-in-nextjs.md) を参照。
 
 ## ADR
 
 - [ADR 0001](./adr/0001-authentication-provider.md) — 認証基盤に Supabase Auth を採用する
-- [ADR 0002](./adr/0002-session-strategy.md) — BFF セッションを封緘クッキー方式とし、web / iOS を同一 BFF で扱う
-- [ADR 0003](./adr/0003-deploy-target.md) — BFF のデプロイ先を Cloud Run とする
+- [ADR 0002](./adr/0002-session-strategy.md) — BFF セッションを封緘クッキー方式とし、web / iOS を同一 BFF で扱う（ADR 0003 で置き換え）
+- [ADR 0003](./adr/0003-bff-in-nextjs.md) — BFF の役割を ganana-web（Next.js）に移し、Go の BFF を保留する

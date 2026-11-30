@@ -1,6 +1,6 @@
 # ADR 0002: BFF セッションを封緘クッキー方式とし、web / iOS を同一 BFF で扱う
 
-- ステータス: Accepted
+- ステータス: Superseded by [ADR 0003](./0003-bff-in-nextjs.md)（決定 1 のエンドポイントの訂正は引き続き有効）
 - 日付: 2026-09-03
 - 関連: [ADR 0001](./0001-authentication-provider.md)（未決事項の確定と、構成の一部訂正）
 
