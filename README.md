@@ -4,6 +4,9 @@ Ganana の BFF（Backend For Frontend）。web フロントエンド（ganana-we
 
 コア（勘定系など重いドメイン）は持たず、エッジレイヤーとして薄く保つ。詳細は [docs/architecture.md](./docs/architecture.md) を参照。
 
+> **現在、Go の BFF は保留中です（デプロイしていません）。** 認証・セッション管理は ganana-web（Next.js）のサーバー側が担っています。経緯は [ADR 0003](./docs/adr/0003-bff-in-nextjs.md) を参照。
+> このリポジトリでは引き続き Supabase の設定と migration（`supabase/`）を管理し、GitHub Actions で本番へ反映します。
+
 ## 必要なもの
 
 - [mise](https://mise.jdx.dev/) — Go 本体のバージョン管理に使用

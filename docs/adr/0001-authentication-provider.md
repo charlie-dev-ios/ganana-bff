@@ -1,6 +1,6 @@
 # ADR 0001: 認証基盤に Supabase Auth を採用する
 
-- ステータス: Accepted
+- ステータス: Accepted（「iOS は BFF 経由でログインする」前提は [ADR 0003](./0003-bff-in-nextjs.md) で見直し）
 - 日付: 2026-05-21
 
 ## コンテキスト
