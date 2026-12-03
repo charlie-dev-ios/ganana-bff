@@ -1,5 +1,11 @@
 # ganana-bff
 
+> [!IMPORTANT]
+> **このリポジトリはアーカイブ済みです。**
+> Go の BFF は保留とし、認証・セッション管理は [ganana-web](https://github.com/charlie-dev-ios/ganana-web)（Next.js）のサーバー側が担います。
+> Supabase の設定・migration（`supabase/`）と ADR も ganana-web に移しました。経緯は ganana-web の `docs/adr/0003-bff-in-nextjs.md` を参照してください。
+> 以下はアーカイブ時点の記述です。
+
 Ganana の BFF（Backend For Frontend）。web フロントエンド（ganana-web）と iOS アプリの双方を担う。
 
 コア（勘定系など重いドメイン）は持たず、エッジレイヤーとして薄く保つ。詳細は [docs/architecture.md](./docs/architecture.md) を参照。
